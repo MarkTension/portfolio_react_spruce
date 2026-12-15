@@ -27,10 +27,10 @@ export async function generateMetadata({
 
   if (params.slug[0] === "about") {
     return {
-      title: "About Mark Tensen - Software Engineer & Digital Artist",
-      description: "Mark Tensen is a software engineer and digital artist exploring the intersection of technology, generative systems, and creative expression.",
+      title: "About Mark Tensen - Researcher in Artificial Life & Generative Models",
+      description: "Mark Tensen is a researcher focusing on artificial life and generative models.",
       openGraph: {
-        title: "About Mark Tensen - Software Engineer & Digital Artist",
+        title: "About Mark Tensen - Researcher in Artificial Life & Generative Models",
         description: "Exploring generative art, artificial life, electronic music production, and graphics programming.",
       },
       alternates: {

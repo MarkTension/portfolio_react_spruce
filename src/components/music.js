@@ -13,11 +13,12 @@ class Music extends React.Component {
 
   render() {
     return (
-      <div id="music" style={{ height: "100vh" }}>
+      <div id="music" style={{ minHeight: "100vh" }}>
         <section
           style={{
             backgroundColor: "black",
-            height: "100vh",
+            minHeight: "100vh",
+            paddingBottom: "3em",
             marginLeft: "0%",
             marginTop: "2em",
             backgroundSize: "100%",
