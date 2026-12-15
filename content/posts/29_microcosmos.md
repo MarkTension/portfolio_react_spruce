@@ -25,7 +25,7 @@ Here's some personal context on it.
 
 ### The gap it tries to close
 
-<img width= "70%" src="/images/microcosmos_abstractness.webp" alt="ld image">
+<img width="100%" src="/images/microcosmos_abstractness.webp" alt="ld image">
 
 In [my reflections on the ALife 2025 conference](/blog/alife-25-conference-reflections) I wrote that the field tends to split into two camps. On one side you have abstract rule-based systems: cellular automata, Lenia, Boids. They're cheap, they scale, and you can search enormous spaces of them. On the other side you have physically-grounded simulators that are honest about their mechanics but so expensive that running evolution on top of them is out of reach.
 
