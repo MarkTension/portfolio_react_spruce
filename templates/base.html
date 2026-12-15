@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="keywords" content="{% block keywords %}{{ site.keywords }}{% endblock %}">
+  <meta name="author" content="{{ site.author }}">
+  {% if noindex %}
+  <meta name="robots" content="noindex">
+  {% else %}
+  <meta name="robots" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="{{ url | abs }}">
+  {% endif %}
+  <meta property="og:title" content="{{ og_title or title }}">
+  <meta property="og:description" content="{{ og_description or description }}">
+  <meta property="og:url" content="{{ url | abs }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="{{ (image or site.default_image) | abs }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="{{ site.twitter }}">
+  <meta name="twitter:title" content="{{ og_title or title }}">
+  <meta name="twitter:description" content="{{ og_description or description }}">
+  <meta name="twitter:image" content="{{ (image or site.default_image) | abs }}">
+  {% block head %}
+  <meta property="og:type" content="website">
+  {% endblock %}
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="{{ site.title }}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/Inconsolata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Brier-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v={{ versions['style.css'] }}">
+  {# fetch a page as soon as its link is hovered, so the click feels instant #}
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+  {% if site.google_analytics and not dev %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.google_analytics }}'{% if ga_title %}, { page_title: {{ ga_title | tojson }} }{% endif %});
+  </script>
+  {% endif %}
+</head>
+<body>
+  <div class="wrap">
+    {% block main %}{% endblock %}
+  </div>
+</body>
+</html>

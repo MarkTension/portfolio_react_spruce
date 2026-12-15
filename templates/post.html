@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% set title = page.title ~ " - " ~ site.title %}
+{% set description = page.description %}
+{% set og_title = page.title %}
+{% set ga_title = page.title %}
+{% set image = page.image %}
+{% block keywords %}{{ (page.tags + [site.keywords]) | join(", ") }}{% endblock %}
+{% block head %}
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ page.date.date().isoformat() }}">
+  <meta property="article:author" content="{{ site.author }}">
+  {% for tag in page.tags %}
+  <meta property="article:tag" content="{{ tag }}">
+  {% endfor %}
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": page.title,
+    "description": page.description,
+    "datePublished": page.date.date().isoformat(),
+    "author": {"@type": "Person", "name": site.author, "url": "/about/" | abs},
+    "publisher": {"@type": "Person", "name": site.author, "url": "/" | abs},
+    "image": (page.image or site.default_image) | abs,
+    "keywords": page.tags | join(", "),
+    "url": url | abs,
+    "mainEntityOfPage": url | abs,
+  } | tojson }}
+  </script>
+{% endblock %}
+{% block main %}
+<div class="post">
+  {% include "_header.html" %}
+  <article class="prose">
+    {{ page.content | safe }}
+  </article>
+</div>
+{% if site.google_analytics and not dev %}
+<script>
+  // how long the post was open, sent when the reader leaves
+  var opened = Date.now();
+  addEventListener('pagehide', function () {
+    var seconds = Math.round((Date.now() - opened) / 1000);
+    gtag('event', 'Time on Page', {
+      event_category: 'Blog', event_label: {{ page.slug | tojson }}, value: seconds,
+      post_title: {{ page.title | tojson }}, time_spent_seconds: seconds
+    });
+  });
+</script>
+{% endif %}
+{% endblock %}

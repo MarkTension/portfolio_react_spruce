@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block head %}
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "WebSite", "@id": "/#website" | abs, "url": "/" | abs, "name": site.title, "description": description, "inLanguage": site.language, "publisher": {"@id": "/#person" | abs}},
+      {"@type": "Person", "@id": "/#person" | abs, "name": site.author, "url": "/about/" | abs, "description": site.tagline, "sameAs": site.links | map(attribute="url") | select("external") | list},
+    ],
+  } | tojson }}
+  </script>
+{% endblock %}
+{% block main %}
+<header class="landing">
+  <div class="videos">
+    {% for src in site.videos %}
+    <video src="{{ src }}" autoplay muted loop playsinline></video>
+    {% endfor %}
+  </div>
+  <div class="intro">
+    <h1 class="name"><a href="/">{{ site.author }}</a></h1>
+    <p class="tagline">{{ site.tagline }}</p>
+  </div>
+  <nav class="links">
+    {% for link in site.links %}
+    <a href="{{ link.url }}" style="--i: {{ loop.index0 }}; --row: {{ link.row }}">{{ link.name }}</a>
+    {% endfor %}
+  </nav>
+</header>
+
+<main class="listing">
+  <div class="topics">
+    <h2>Topics</h2>
+    <div class="tags">
+      {% for tag in tags %}
+      <button class="tag-button" data-tag="{{ tag }}">{{ tag }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="all-posts"><button class="tag-button active" data-all>All Posts</button></div>
+
+  {% for year, year_posts in years.items() %}
+  <section class="year">
+    <h2 class="year-header">{{ year }}</h2>
+    {% for post in year_posts %}
+    <a class="post-row" href="{{ post.url }}" data-tags="{{ post.tags | join(' ') }}"{% if post.video %} data-video="{{ post.video }}"{% elif post.thumb %} data-img="{{ post.thumb }}"{% endif %}>
+      <div class="post-head">
+        <h3>{{ post.title }}</h3>
+        <p class="post-tags">{{ post.tags | join(", ") }}</p>
+      </div>
+      <p class="post-summary">{{ post.summary }}<span> ... continue reading</span></p>
+    </a>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</main>
+
+<section class="music">
+  <h2 class="title">Music - Tensen Park</h2>
+  <p class="quote"><i>After silence, that which comes nearest to expressing the inexpressible is music. </i> - Aldous Huxley</p>
+  <div class="albums">
+    {% for album in site.albums %}
+    <a href="{{ album.url }}"><img src="{{ album.image }}" alt="Album - {{ album.name }}" width="150" height="150" loading="lazy"></a>
+    {% endfor %}
+  </div>
+  <p class="listen">
+    Listen on
+    <a href="https://open.spotify.com/artist/1lB15Q7MjR8s2j7TzeMP9Y?si=maU5dB7ZRSy00-uf5L6i2A">Spotify</a> /
+    <a href="https://soundcloud.com/tensen-park">Soundcloud</a> /
+    <a href="https://tensenpark.bandcamp.com/">Bandcamp</a>
+  </p>
+  <p class="newsletter">
+    Besides making making music, friends and me also have an album recommendation newsletter.
+    It's called <a href="https://listenings.nl">Listenings</a>
+  </p>
+</section>
+<script src="/site.js?v={{ versions['site.js'] }}" defer></script>
+{% endblock %}

@@ -1,0 +1,40 @@
+# Site settings. Anything here is available in templates as {{ site.<name> }}.
+
+title = "Mark Tensen's Blog"
+author = "Mark Tensen"
+base_url = "https://marktension.nl/"
+language = "en"
+google_analytics = "G-33GQEY07L1"   # only included in the real build, not in `serve`
+twitter = "@marktension"
+default_image = "/images/nca_swarming.webp"   # share image for pages without one of their own
+keywords = "artificial life, generative AI, electronic music, WebGPU, machine learning, creative coding, MaxMSP, computer graphics, JAX"
+
+# <title> and description of the home page and of /blog/ (posts and pages set their own).
+home_title = "Mark Tensen's Blog: Exploring Artificial Life, Generative Models, and Electronic Music"
+home_description = "Exploring the generative AI, Artificial Life, and electronic music production. Reflections on generative, MaxMSP devices, and creative workflows."
+blog_title = "Blog - Mark Tensen"
+blog_description = "Articles about artificial life, electronic music, computer graphics, WebGPU, machine learning and more."
+
+tagline = "On finding synergies in artificial life, ML, music, and visual arts. Researcher at the Artificial Life Institute & Motorica."
+
+# The links under the name on the home page. `row` is the vertical step on
+# desktop: -1 is up, 0 is the baseline.
+links = [
+  { name = "About me",  url = "/about/",                                  row = -1 },
+  { name = "Instagram", url = "https://www.instagram.com/tensen.park/",   row = 0 },
+  { name = "Bandcamp",  url = "https://tensenpark.bandcamp.com/",         row = -1 },
+  { name = "Linkedin",  url = "https://www.linkedin.com/in/mark-tensen/", row = 0 },
+  { name = "X/twitter", url = "https://twitter.com/Mark_Tension",         row = -1 },
+]
+
+# The three looping videos at the top of the home page.
+videos = ["/images/grid.webm", "/images/steric.webm", "/images/swimming.webm"]
+
+# Albums in the music section of the home page.
+albums = [
+  { name = "Mythstream",    image = "/images/album_mythstream.webp",   url = "https://tensenpark.bandcamp.com/album/mythstream" },
+  { name = "Jurassimo",     image = "/images/album_jurassimo.jpg",     url = "https://tensenpark.bandcamp.com/album/jurassimo" },
+  { name = "FBS",           image = "/images/album_fbs.jpg",           url = "https://tensenpark.bandcamp.com/album/futurebeats" },
+  { name = "Mostly Angels", image = "/images/album_mostly_angels.jpg", url = "https://tensenpark.bandcamp.com/album/mostly-angels" },
+  { name = "SWC",           image = "/images/album_swc.jpg",           url = "https://tensenpark.bandcamp.com/album/spring-walk-collection" },
+]

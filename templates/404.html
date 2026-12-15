@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% set description = "This page does not exist." %}
+{% set noindex = true %}
+{% block main %}
+<div class="post">
+  <header class="post-header"><a class="home-link" href="/">{{ site.author }}</a></header>
+  <article class="prose">
+    <h1>Page not found</h1>
+    <p>There is nothing here. All posts are on the <a href="/">home page</a>.</p>
+  </article>
+</div>
+{% endblock %}

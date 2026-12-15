@@ -1,0 +1,13 @@
+<header class="post-header">
+  <a class="home-link" href="/">{{ site.author }}</a>
+  {% if page.related %}
+  <nav class="related">
+    <div><b>Related Posts</b><span>{{ page.related_label }}</span></div>
+    <div>
+      {% for post in page.related %}
+      <a href="{{ post.url }}"><span>-</span>{{ post.title }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+  {% endif %}
+</header>

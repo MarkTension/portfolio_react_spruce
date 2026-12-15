@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set title = page.title %}
+{% set description = page.description %}
+{% set og_description = page.meta.og_description %}
+{% set ga_title = page.meta.ga_title %}
+{% set image = page.image %}
+{% block head %}
+  <meta property="og:type" content="profile">
+  <script type="application/ld+json">
+  {{ {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": url | abs,
+    "mainEntity": {"@type": "Person", "@id": "/#person" | abs, "name": site.author, "url": url | abs, "description": page.description, "sameAs": site.links | map(attribute="url") | select("external") | list},
+  } | tojson }}
+  </script>
+{% endblock %}
+{% block main %}
+<div class="post">
+  {% include "_header.html" %}
+  <article class="prose">
+    {{ page.content | safe }}
+  </article>
+</div>
+{% endblock %}
